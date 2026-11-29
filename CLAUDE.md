@@ -1,5 +1,7 @@
 # sito-editor
 
+Before changing code: load skill `sito-web` (releases: `sito-release`). This file only holds what is specific to this repo; it wins over the skill.
+
 Agentic programming workbench (Tauri desktop app) with a lightweight text editor and file tree. Not a Markdown editor; no rendered-preview architecture.
 
 Roadmap: `ROADMAP.md` (pointer only, read on demand). Also on demand: `PROJECT_CONTEXT.md` (task-routing table: start from the owner named there), `ARCHITECTURE_RULES.md` (read before any code change), `AGENTS.md`.
@@ -24,14 +26,8 @@ Roadmap: `ROADMAP.md` (pointer only, read on demand). Also on demand: `PROJECT_C
 - `patches/` - pnpm patches; `homebrew/`, `scripts/` - packaging.
 
 ## Conventions
-- Features never import another feature's internals. UI leaves never call Tauri directly; use `@sito/plugin-workspace` or explicit plugin bindings.
-- Reuse `@sito/ui` before new primitives; plain CSS, one stylesheet per component/view, scoped by root class.
-- CodeMirror owns editing (no parallel textarea). Document state keyed by path/URI; never overwrite externally changed files without a conflict flow.
-- Terminal: PTY lives behind `src-tauri/src/terminal.rs`; render via `src/features/terminal/engines.ts`; never hand-roll emulation. Agent integrations use typed adapters; never scrape terminal output.
-- Blocking filesystem work off Tauri's async executor; commands return structured errors; destructive ops need confirmation.
+- Plain CSS, one stylesheet per component/view, scoped by root class.
+- Agent integrations use typed adapters (terminal specifics: see skill tauri.md).
 - Existing repo policy (AGENTS.md): do not run scripts/builds/tests/installs/dev servers unless the developer authorizes that exact command; give commands instead. Ask before touching pre-existing git changes; never commit unless asked. If an owner isn't documented, say: `No conozco este proyecto lo estudio primero?`
-- Not published to npm (`private`). Releases: version branch, `CHANGELOG.md` with hashes, PR merged with `--merge --delete-branch`.
-- After finishing: `git checkout main`, `git fetch -p`, `git pull --ff-only`, build, delete `node_modules`/`src-tauri/target`/junk.
+- Not published to npm (`private`).
 
-## Don't read
-- `node_modules/`, `dist/`, `src-tauri/target/`, `src-tauri/gen/`, `pnpm-lock.yaml`, `src-tauri/Cargo.lock`, `.env`.
